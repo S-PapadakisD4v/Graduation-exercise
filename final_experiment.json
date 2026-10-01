@@ -1,0 +1,82 @@
+{
+  "experiment_name": "thesis-final-v1",
+  "models": [
+    "sbert",
+    "mpnet",
+    "roberta"
+  ],
+  "retrieval_metrics": [
+    "cosine",
+    "euclidean",
+    "manhattan"
+  ],
+  "rag_metric": "cosine",
+  "question_count": 24,
+  "manual_question_ids": [
+    "q02",
+    "q03",
+    "q06",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q17"
+  ],
+  "manual_subset_reason": "Fixed questions cover RAG, normalization, retrieval evaluation, paraphrase search, evaluation leakage, lexical answer metrics, local/API cost, and cached indexes with multi-document evidence. Same eight questions for all models; not selected by scores.",
+  "retrieval_top_k_documents": 5,
+  "rag_top_k_chunks": 3,
+  "preprocessing": "Unicode NFKC and whitespace normalization; punctuation and case retained",
+  "normalization": "unit L2 for all metrics",
+  "retrieval_evaluation_unit": "distinct documents, best-ranked chunk",
+  "mrr_scope": "full document ranking",
+  "rag_comparison_reason": "Cosine fixed so only embedding model changes; avoids 216 generations.",
+  "config": {
+    "dataset_path": "data/documents.json",
+    "results_dir": "results",
+    "cache_dir": ".cache/models",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "chunk_size_words": 80,
+    "chunk_overlap_words": 20,
+    "batch_size": 16,
+    "top_k": 3,
+    "seed": 42,
+    "cpu_threads": 2,
+    "queries_path": "data/queries.json",
+    "default_model": "sbert",
+    "default_metric": "cosine",
+    "experiment_top_k": 5
+  },
+  "generation": {
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "prompt_path": "prompts/rag_prompt.txt",
+    "top_k": 3,
+    "max_new_tokens": 96,
+    "max_input_tokens": 1536,
+    "do_sample": false
+  },
+  "embedding_models": {
+    "sbert": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "mpnet": {
+      "name": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130"
+    },
+    "roberta": {
+      "name": "sentence-transformers/all-distilroberta-v1",
+      "revision": "842eaed40bee4d61673a81c92d5689a8fed7a09f"
+    }
+  },
+  "input_sha256": {
+    "config.json": "047cbedd01082410b4bb58cac543b3927bc6ac30a3c37263c0533a996f80acad",
+    "rag_config.json": "c1999810db04326c404a30e405bfd9987125909f0e78db4bbaa3b7e903cdffc9",
+    "data/documents.json": "99d98bf4c0770e60b373ad632e209f68370d41b269b32b8e3499e5fa2c7cf14e",
+    "data/queries.json": "0769fa30190037659a5cfe314f130dc084827eadb8a31e11bb30a04696a33a8f",
+    "prompts/rag_prompt.txt": "6a171f7bc373e83077a8be013bc9e01051ecb81058a4f17692bbf1bcbaec3539",
+    "requirements.txt": "379819acaeb7eca1122e67a67820bd8d604b138bce30a88da643e9e2bbf7e7f6",
+    "requirements-lock.txt": "7f0c6a28a25684a8724222243c22b124a26d9d2745dbae8c69ff3ae7dfd5be29"
+  }
+}

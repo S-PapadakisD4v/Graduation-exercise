@@ -1,0 +1,17 @@
+{
+  "dataset_path": "data/documents.json",
+  "results_dir": "results",
+  "cache_dir": ".cache/models",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunk_size_words": 80,
+  "chunk_overlap_words": 20,
+  "batch_size": 16,
+  "top_k": 3,
+  "seed": 42,
+  "cpu_threads": 2,
+  "queries_path": "data/queries.json",
+  "default_model": "sbert",
+  "default_metric": "cosine",
+  "experiment_top_k": 5
+}

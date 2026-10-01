@@ -1,0 +1,74 @@
+{
+  "query": "How does a language model use retrieved passages to answer a question?",
+  "requested_top_k": 3,
+  "returned_top_k": 3,
+  "document_count": 12,
+  "chunk_count": 24,
+  "embedding_dimension": 384,
+  "index_reused": false,
+  "signature": {
+    "pipeline_version": 1,
+    "dataset_sha256": "99d98bf4c0770e60b373ad632e209f68370d41b269b32b8e3499e5fa2c7cf14e",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "chunk_size_words": 80,
+    "chunk_overlap_words": 20,
+    "seed": 42,
+    "cpu_threads": 2,
+    "batch_size": 16,
+    "metric": "cosine",
+    "packages": {
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.1",
+      "torch": "2.9.0+cpu",
+      "faiss-cpu": "1.12.0",
+      "numpy": "2.2.6"
+    }
+  },
+  "system": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "device": "cpu",
+    "cpu_threads": 2
+  },
+  "timings": {
+    "model_load_seconds": 17.741896800000177,
+    "document_embedding_seconds": 0.26774979999936477,
+    "index_build_seconds": 0.00020150000000285218,
+    "query_embedding_seconds": 0.0076331000000209315,
+    "retrieval_seconds": 0.00011379999978089472,
+    "total_pipeline_seconds": 18.128064200000154
+  },
+  "results": [
+    {
+      "rank": 1,
+      "cosine_similarity": 0.6691452264785767,
+      "chunk_id": "doc02::000",
+      "document_id": "doc02",
+      "title": "Retrieval augmented generation",
+      "start_word": 0,
+      "end_word": 80,
+      "text": "Retrieval augmented generation combines information retrieval with text generation. A user first asks a question. A retriever searches an external document collection and selects relevant passages. These passages are assembled into a context and supplied to a language model together with the question. The language model then generates an answer using the supplied evidence. This approach can provide information that is absent from the model's training data. However, retrieval does not guarantee a correct answer: irrelevant context, missing evidence and"
+    },
+    {
+      "rank": 2,
+      "cosine_similarity": 0.5190449953079224,
+      "chunk_id": "doc02::001",
+      "document_id": "doc02",
+      "title": "Retrieval augmented generation",
+      "start_word": 60,
+      "end_word": 102,
+      "text": "is absent from the model's training data. However, retrieval does not guarantee a correct answer: irrelevant context, missing evidence and unsupported generated claims remain possible. A complete experiment should therefore examine retrieval quality separately from the quality of the final generated answers."
+    },
+    {
+      "rank": 3,
+      "cosine_similarity": 0.467654287815094,
+      "chunk_id": "doc10::000",
+      "document_id": "doc10",
+      "title": "Answer quality metrics",
+      "start_word": 0,
+      "end_word": 80,
+      "text": "Generated answers can be compared with reference answers using automatic text metrics. BLEU measures overlap of word sequences and was developed for machine translation. ROUGE measures several forms of overlap and is often used for summarization. METEOR can account for some word variations and matches beyond exact surface forms. These scores depend on the reference wording and may penalize a correct paraphrase or reward an answer that repeats words without preserving the facts. Human assessment can complement automatic scores by"
+    }
+  ]
+}

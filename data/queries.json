@@ -1,0 +1,196 @@
+[
+  {
+    "id": "q01",
+    "query": "How can sentences with different wording be represented so that similar meanings are close together?",
+    "relevant_document_ids": [
+      "doc01"
+    ],
+    "reference_answer": "A sentence encoder maps sentences into dense vectors, placing related meanings near each other in a shared vector space."
+  },
+  {
+    "id": "q02",
+    "query": "How does a language model use retrieved passages to answer a question?",
+    "relevant_document_ids": [
+      "doc02"
+    ],
+    "reference_answer": "The retriever selects relevant passages and supplies them as context with the question to a language model, which generates an answer."
+  },
+  {
+    "id": "q03",
+    "query": "Why normalize vectors before using their dot product for semantic similarity?",
+    "relevant_document_ids": [
+      "doc03"
+    ],
+    "reference_answer": "For unit length vectors, the dot product equals cosine similarity."
+  },
+  {
+    "id": "q04",
+    "query": "Why should neighboring text passages share some words at their boundaries?",
+    "relevant_document_ids": [
+      "doc04"
+    ],
+    "reference_answer": "Chunk overlap preserves information near passage boundaries, although it increases index size and may return similar chunks."
+  },
+  {
+    "id": "q05",
+    "query": "What does a flat FAISS index do when searching document vectors?",
+    "relevant_document_ids": [
+      "doc05"
+    ],
+    "reference_answer": "It exhaustively compares the query vector with every stored document vector and ranks the results."
+  },
+  {
+    "id": "q06",
+    "query": "How can we measure whether the highest ranked passages contain the needed evidence?",
+    "relevant_document_ids": [
+      "doc06"
+    ],
+    "reference_answer": "Use fixed questions with relevance labels and retrieval metrics such as Recall at K or reciprocal rank."
+  },
+  {
+    "id": "q07",
+    "query": "What information should be recorded so someone else can repeat an experiment?",
+    "relevant_document_ids": [
+      "doc07"
+    ],
+    "reference_answer": "Record the dataset and its checksum, software versions, model revision, configuration, seed and machine details."
+  },
+  {
+    "id": "q08",
+    "query": "Can search find a passage if it does not contain the exact words in my question?",
+    "relevant_document_ids": [
+      "doc08",
+      "doc01"
+    ],
+    "reference_answer": "Semantic search uses representations of meaning and can match related passages with different wording."
+  },
+  {
+    "id": "q09",
+    "query": "Why should final evaluation questions be kept separate from development questions?",
+    "relevant_document_ids": [
+      "doc09"
+    ],
+    "reference_answer": "Keeping test questions separate prevents test information from influencing settings and producing overly optimistic results."
+  },
+  {
+    "id": "q10",
+    "query": "Why might BLEU or ROUGE give a low score to a correct answer?",
+    "relevant_document_ids": [
+      "doc10"
+    ],
+    "reference_answer": "Text overlap metrics depend on reference wording, so a correct paraphrase can have little word overlap."
+  },
+  {
+    "id": "q11",
+    "query": "What costs should be recorded when running a local encoder or a paid embedding service?",
+    "relevant_document_ids": [
+      "doc11"
+    ],
+    "reference_answer": "Record runtime, memory, storage, hardware and any API fees, distinguishing setup from repeated queries."
+  },
+  {
+    "id": "q12",
+    "query": "How does Manhattan distance differ from straight line distance between vectors?",
+    "relevant_document_ids": [
+      "doc12"
+    ],
+    "reference_answer": "Manhattan distance sums absolute coordinate differences, whereas Euclidean distance is the square root of summed squared differences."
+  },
+  {
+    "id": "q13",
+    "query": "Why must the same text encoder be used for the collection and the questions?",
+    "relevant_document_ids": [
+      "doc01"
+    ],
+    "reference_answer": "Document and query embeddings must share the same coordinate system."
+  },
+  {
+    "id": "q14",
+    "query": "Can adding external evidence to a generative model still produce unsupported claims?",
+    "relevant_document_ids": [
+      "doc02"
+    ],
+    "reference_answer": "Yes. Irrelevant context, missing evidence and unsupported generated claims remain possible in RAG."
+  },
+  {
+    "id": "q15",
+    "query": "Does a cosine score of one change if one vector becomes longer without changing its direction?",
+    "relevant_document_ids": [
+      "doc03"
+    ],
+    "reference_answer": "No. Cosine measures direction rather than length, and vectors with the same direction have cosine similarity one."
+  },
+  {
+    "id": "q16",
+    "query": "How can a retrieved fragment be traced back to its original text?",
+    "relevant_document_ids": [
+      "doc04"
+    ],
+    "reference_answer": "Keep the source document identifier and position with each chunk."
+  },
+  {
+    "id": "q17",
+    "query": "How can repeated searches avoid recomputing all document representations?",
+    "relevant_document_ids": [
+      "doc05",
+      "doc11"
+    ],
+    "reference_answer": "Save and reload the index and reuse unchanged document embeddings."
+  },
+  {
+    "id": "q18",
+    "query": "Which retrieval measure rewards placing the first useful result very high in the ranking?",
+    "relevant_document_ids": [
+      "doc06"
+    ],
+    "reference_answer": "Reciprocal rank rewards a high position for the first relevant result."
+  },
+  {
+    "id": "q19",
+    "query": "Are fixed random seeds enough to guarantee identical experiment timings on different computers?",
+    "relevant_document_ids": [
+      "doc07"
+    ],
+    "reference_answer": "No. Hardware, software versions and thread settings can affect timings and floating point calculations."
+  },
+  {
+    "id": "q20",
+    "query": "What kind of search works well for exact names and unusual technical terms?",
+    "relevant_document_ids": [
+      "doc08"
+    ],
+    "reference_answer": "Lexical search can work well for exact names and rare technical terms."
+  },
+  {
+    "id": "q21",
+    "query": "What can go wrong if settings are repeatedly changed after inspecting test results?",
+    "relevant_document_ids": [
+      "doc09"
+    ],
+    "reference_answer": "Information leaks from the test set into development and reported performance may become overly optimistic."
+  },
+  {
+    "id": "q22",
+    "query": "How can a person assess whether a generated answer uses the provided evidence correctly?",
+    "relevant_document_ids": [
+      "doc10"
+    ],
+    "reference_answer": "Human assessment can check correctness, completeness and support from retrieved passages."
+  },
+  {
+    "id": "q23",
+    "query": "Why does a larger embedding dimension increase the memory required by an index?",
+    "relevant_document_ids": [
+      "doc11"
+    ],
+    "reference_answer": "Each passage stores more numerical vector coordinates, increasing index memory."
+  },
+  {
+    "id": "q24",
+    "query": "Under what condition do cosine similarity and Euclidean distance give the same ordering?",
+    "relevant_document_ids": [
+      "doc12"
+    ],
+    "reference_answer": "For unit length vectors, squared Euclidean distance equals two minus twice cosine similarity, so rankings are equivalent apart from ties and rounding."
+  }
+]
